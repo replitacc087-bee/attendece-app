@@ -1,0 +1,26 @@
+# Protect configuration, database schema, includes, and backups from direct web access
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Enforce HTTPS on cPanel for Chrome PWA installability and secure cookies
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Block internal directories
+  RewriteRule ^(config|includes|backups)/ - [F,L]
+</IfModule>
+
+<FilesMatch "\.(sql|log|bak|lock|md|example\.php)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.php$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+  </FilesMatch>
+</IfModule>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScholarGate Attendance — Institute Attendance Management System</title>
+    <meta
+      name="description"
+      content="Production-ready Institute Attendance Management System with role-based access, student lifecycle promotion, reports, WhatsApp links, Chrome PWA, and cPanel PHP/MySQL package."
+    />
+    <meta property="og:title" content="ScholarGate Attendance — Institute Attendance Management System" />
+    <meta
+      property="og:description"
+      content="Production-ready Institute Attendance Management System with role-based access, student lifecycle promotion, reports, WhatsApp links, Chrome PWA, and cPanel PHP/MySQL package."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0F172A" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ScholarGate" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased">
+    <div id="root">
+      <div id="pre-loader" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f8fafc;padding:24px;font-family:'DM Sans',system-ui,sans-serif;z-index:50;">
+        <div style="width:96px;height:96px;border-radius:16px;border:1px solid #e2e8f0;background:#ffffff;padding:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+          <img id="pre-loader-logo" src="/api/public/logo.png" alt="Institute Logo" style="width:100%;height:100%;object-fit:contain;animation:prePulse 2s cubic-bezier(0.4,0,0.2,1) infinite;" />
+        </div>
+        <h1 id="pre-loader-name" style="margin:0;font-size:20px;font-weight:700;color:#0f172a;text-align:center;">ScholarGate Institute</h1>
+        <div id="pre-loader-status" style="margin-top:14px;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:500;color:#64748b;">
+          <span style="width:16px;height:16px;border-radius:9999px;border:2px solid #cbd5e1;border-top-color:#059669;animation:preSpin 0.8s linear infinite;display:inline-block;"></span>
+          <span>Loading application...</span>
+        </div>
+        <div id="pre-loader-error" style="display:none;margin-top:18px;max-width:340px;width:100%;border-radius:12px;border:1px solid #fecaca;background:#fef2f2;padding:14px;text-align:center;">
+          <p style="margin:0 0 10px;font-size:13px;font-weight:500;color:#991b1b;">Connection is taking longer than expected. Please check your internet and retry.</p>
+          <button type="button" onclick="window.location.reload()" style="background:#0f172a;color:#ffffff;border:none;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:600;cursor:pointer;">Retry Connection</button>
+        </div>
+      </div>
+      <style>
+        @keyframes prePulse { 0%,100% { opacity:0.72; transform:scale(0.97); } 50% { opacity:1; transform:scale(1.03); } }
+        @keyframes preSpin { to { transform:rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { #pre-loader-logo { animation:none !important; } }
+      </style>
+      <script>
+        (function(){
+          try {
+            var cached = JSON.parse(localStorage.getItem('sg_public_branding') || 'null');
+            if (cached) {
+              if (cached.institute_name) {
+                var n = document.getElementById('pre-loader-name');
+                if (n) n.textContent = cached.institute_name;
+              }
+              if (cached.logo_data_url) {
+                var img = document.getElementById('pre-loader-logo');
+                if (img) img.src = cached.logo_data_url;
+              }
+            }
+          } catch (e) {}
+          setTimeout(function(){
+            var err = document.getElementById('pre-loader-error');
+            var st = document.getElementById('pre-loader-status');
+            if (err && document.getElementById('pre-loader')) {
+              if (st) st.style.display = 'none';
+              err.style.display = 'block';
+            }
+          }, 15000);
+        })();
+      </script>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

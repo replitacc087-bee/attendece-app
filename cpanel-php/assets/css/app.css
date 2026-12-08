@@ -1,0 +1,26 @@
+.bg-slate-900 {
+  background-color: #0f172a !important;
+}
+.app-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.25s ease;
+}
+.loader-logo {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  animation: pulseLogo 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes pulseLogo {
+  0%, 100% { opacity: 0.72; transform: scale(0.97); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+@media print {
+  .no-print { display: none !important; }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ScholarGate Attendance",
+  "description": "Production-ready Institute Attendance Management System with role-based access, student lifecycle promotion, reports, WhatsApp links, Chrome PWA, and cPanel PHP/MySQL package.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
